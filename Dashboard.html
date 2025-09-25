@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydra Health Dashboard</title>
+    <!-- Tailwind CSS CDN for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a clean, modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md rounded-b-xl sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-bold text-blue-600">
+                💧 Hydra Health
+            </div>
+            <!-- Main nav items with login icon -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Home</a>
+                <a href="#" class="text-blue-600 font-medium transition-colors duration-300">Dashboard</a>
+                <a href="About_us.html" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">About</a>
+                <a href="#" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Contact</a>
+                <!-- Login/Signup Dropdown -->
+                <div class="relative group">
+                    <button id="profile-btn" class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center hover:bg-blue-200 transition-colors duration-300 focus:outline-none">
+                        <!-- Default icon for not logged in -->
+                        <svg id="profile-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        <!-- Profile image container for logged in state -->
+                        <img id="profile-img" src="" alt="User Profile" class="w-full h-full object-cover rounded-full hidden" onerror="this.style.display='none'; document.getElementById('profile-icon').style.display='block';">
+                    </button>
+                    <!-- Dropdown menu -->
+                    <div id="dropdown-menu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2 hidden">
+                        <div id="logged-out-menu" class="hidden">
+                            <a href="login.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Log In</a>
+                            <a href="signup.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Sign Up</a>
+                        </div>
+                        <div id="logged-in-menu" class="hidden">
+                            <div class="px-4 py-2">
+                                <p id="profile-name" class="font-bold text-gray-900 truncate"></p>
+                                <p id="profile-email" class="text-sm text-gray-500 truncate"></p>
+                            </div>
+                            <hr class="my-2 border-gray-200">
+                            <button id="logout-btn" class="block w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg">Log Out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pb-4 shadow-inner">
+            <a href="Home.html" class="block py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-300">Home</a>
+            <a href="#" class="block py-2 text-blue-600 hover:bg-gray-100 rounded-lg transition-colors duration-300">Dashboard</a>
+            <a href="About_us.html" class="block py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-300">About</a>
+            <a href="#" class="block py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-300">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Dashboard Section -->
+        <section class="py-16 md:py-24">
+            <div class="container mx-auto px-4">
+                <h1 class="text-3xl md:text-4xl font-bold text-center mb-6">Live Impact Dashboard</h1>
+                <p class="text-lg text-gray-600 text-center mb-12">
+                    A real-time overview of our project's impact and key health metrics.
+                </p>
+                <!-- Key Metrics Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white p-8 rounded-2xl shadow-md text-center">
+                        <p class="text-4xl font-bold text-blue-600">50+</p>
+                        <p class="text-gray-500 mt-2">Villages Covered</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md text-center">
+                        <p class="text-4xl font-bold text-green-600">200+</p>
+                        <p class="text-gray-500 mt-2">Early Warnings Issued</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md text-center">
+                        <p class="text-4xl font-bold text-yellow-600">50K+</p>
+                        <p class="text-gray-500 mt-2">Lives Impacted</p>
+                    </div>
+                </div>
+                <!-- Simple Bar Chart -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4">Reported Cases (Last 6 Months)</h3>
+                    <div class="h-64 flex items-end justify-around">
+                        <div class="w-1/6 bg-blue-400 rounded-t-lg transition-all duration-500 hover:bg-blue-600" style="height: 30%;"></div>
+                        <div class="w-1/6 bg-blue-400 rounded-t-lg transition-all duration-500 hover:bg-blue-600" style="height: 45%;"></div>
+                        <div class="w-1/6 bg-blue-400 rounded-t-lg transition-all duration-500 hover:bg-blue-600" style="height: 60%;"></div>
+                        <div class="w-1/6 bg-blue-400 rounded-t-lg transition-all duration-500 hover:bg-blue-600" style="height: 80%;"></div>
+                        <div class="w-1/6 bg-blue-400 rounded-t-lg transition-all duration-500 hover:bg-blue-600" style="height: 70%;"></div>
+                        <div class="w-1/6 bg-blue-400 rounded-t-lg transition-all duration-500 hover:bg-blue-600" style="height: 95%;"></div>
+                    </div>
+                    <div class="flex justify-around text-gray-500 mt-2 text-sm">
+                        <span>Jan</span>
+                        <span>Feb</span>
+                        <span>Mar</span>
+                        <span>Apr</span>
+                        <span>May</span>
+                        <span>Jun</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-8 rounded-t-xl">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Hydra Health. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Contact Modal (Replicated for consistency) -->
+    <div id="contact-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full relative">
+            <h3 class="text-2xl font-bold mb-4 text-blue-600">Contact Us</h3>
+            <p class="mb-6 text-gray-600">Leave your details and we'll get back to you!</p>
+            <form>
+                <input type="text" placeholder="Your Name" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <input type="email" placeholder="Your Email" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <textarea placeholder="Your Message" rows="4" class="w-full p-3 mb-6 border rounded-lg focus:outline-none focus:ring-2 focus:ring-500 transition"></textarea>
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-full hover:bg-blue-700 transition-transform transform hover:scale-105">
+                    Send Message
+                </button>
+            </form>
+            <button onclick="document.getElementById('contact-modal').classList.add('hidden')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for mobile menu and user state management
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const profileBtn = document.getElementById('profile-btn');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const loggedOutMenu = document.getElementById('logged-out-menu');
+        const loggedInMenu = document.getElementById('logged-in-menu');
+        const profileIcon = document.getElementById('profile-icon');
+        const profileImg = document.getElementById('profile-img');
+        const profileName = document.getElementById('profile-name');
+        const profileEmail = document.getElementById('profile-email');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        // Toggle mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Toggle profile dropdown
+        profileBtn.addEventListener('click', () => {
+            dropdownMenu.classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!profileBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.add('hidden');
+            }
+        });
+
+        // Function to update the UI based on user state
+        function updateUI() {
+            const user = JSON.parse(localStorage.getItem('hydra_user'));
+            if (user) {
+                // Logged in state
+                loggedOutMenu.classList.add('hidden');
+                loggedInMenu.classList.remove('hidden');
+                profileIcon.classList.add('hidden');
+                profileImg.classList.remove('hidden');
+                
+                profileImg.src = `https://placehold.co/100x100/A0C5E8/1E3A8A?text=${user.name.charAt(0).toUpperCase()}`;
+                profileName.textContent = user.name;
+                profileEmail.textContent = user.email;
+            } else {
+                // Logged out state
+                loggedOutMenu.classList.remove('hidden');
+                loggedInMenu.classList.add('hidden');
+                profileIcon.classList.remove('hidden');
+                profileImg.classList.add('hidden');
+            }
+        }
+
+        // Handle logout
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                localStorage.removeItem('hydra_user');
+                updateUI();
+                dropdownMenu.classList.add('hidden');
+                window.location.href = 'Home.html';
+            });
+        }
+        
+        // Initial UI update on page load
+        updateUI();
+    </script>
+</body>
+</html>

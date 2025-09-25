@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Worker Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a clean, modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md rounded-b-xl sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-bold text-blue-600">
+                💧 Hydra Health
+            </div>
+            <!-- Main nav items with login icon -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Home</a>
+                <a href="health_workers.html" class="text-blue-600 hover:text-blue-600 font-medium transition-colors duration-300">Dashboard</a>
+                <a href="about.html" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">About</a>
+                <a href="#" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Contact</a>
+                <!-- Login/Signup Icon with Dropdown -->
+                <div class="relative">
+                    <button id="profile-icon" class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center hover:bg-blue-200 transition-colors duration-300">
+                        <!-- Default User Icon -->
+                        <svg id="default-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        <!-- User Profile Image -->
+                        <img id="profile-image" class="hidden w-full h-full rounded-full object-cover" src="" alt="User Profile">
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div id="auth-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50">
+                        <!-- Not logged in -->
+                        <div id="logged-out-menu">
+                            <a href="login.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-md">Log In</a>
+                            <a href="signup.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-md">Sign Up</a>
+                        </div>
+                        <!-- Logged in -->
+                        <div id="logged-in-menu" class="hidden">
+                            <div class="px-4 py-2 text-sm text-gray-500 truncate" id="user-info-name"></div>
+                            <div class="px-4 py-2 text-sm text-gray-500 truncate mb-1" id="user-info-email"></div>
+                            <hr class="border-gray-200 my-1">
+                            <button id="logout-button" class="block w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-md">Log Out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pb-4 shadow-inner">
+            <a href="index.html" class="block py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-300">Home</a>
+            <a href="health_workers.html" class="block py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-300">Dashboard</a>
+            <a href="about.html" class="block py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-300">About</a>
+            <a href="#" class="block py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors duration-300">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-6">Welcome, Health Worker!</h1>
+
+        <!-- Dashboard Metrics Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Metric Card 1 -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-gray-700">Active Cases</h2>
+                    <span class="text-blue-500 text-3xl">🚰</span>
+                </div>
+                <p class="text-4xl font-bold text-gray-900">4</p>
+                <p class="text-sm text-gray-500">Currently monitored</p>
+            </div>
+            <!-- Metric Card 2 -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-gray-700">Recent Reports</h2>
+                    <span class="text-green-500 text-3xl">📋</span>
+                </div>
+                <p class="text-4xl font-bold text-gray-900">12</p>
+                <p class="text-sm text-gray-500">In the last 7 days</p>
+            </div>
+            <!-- Metric Card 3 -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-gray-700">Villages Covered</h2>
+                    <span class="text-yellow-500 text-3xl">🏡</span>
+                </div>
+                <p class="text-4xl font-bold text-gray-900">3</p>
+                <p class="text-sm text-gray-500">In your assigned area</p>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Recent Case Reports -->
+            <section class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">Recent Case Reports</h2>
+                    <a href="#" class="text-blue-600 font-medium hover:text-blue-800 transition-colors duration-300">View All</a>
+                </div>
+                <!-- Case list -->
+                <ul class="space-y-4">
+                    <li class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex items-start space-x-4">
+                        <span class="text-2xl mt-1">📝</span>
+                        <div>
+                            <p class="font-semibold">Suspected Diarrhea Case</p>
+                            <p class="text-sm text-gray-500">Village: Baridih | Reported: Oct 2, 2024</p>
+                        </div>
+                    </li>
+                    <li class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex items-start space-x-4">
+                        <span class="text-2xl mt-1">📝</span>
+                        <div>
+                            <p class="font-semibold">Fever & Stomach Ache</p>
+                            <p class="text-sm text-gray-500">Village: Madanpur | Reported: Oct 1, 2024</p>
+                        </div>
+                    </li>
+                    <li class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex items-start space-x-4">
+                        <span class="text-2xl mt-1">📝</span>
+                        <div>
+                            <p class="font-semibold">Water Sample Collection</p>
+                            <p class="text-sm text-gray-500">Village: Baridih | Reported: Sep 30, 2024</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Quick Actions & Resources -->
+            <section class="space-y-6">
+                <!-- Report New Case Card -->
+                <div class="bg-blue-600 text-white p-6 rounded-2xl shadow-lg">
+                    <h2 class="text-xl font-bold mb-2">Report a New Case</h2>
+                    <p class="text-sm mb-4 opacity-90">Quickly file a new health report from the field.</p>
+                    <button onclick="window.location.href = 'report.html';" class="w-full bg-white text-blue-600 font-bold py-3 rounded-full hover:bg-gray-200 transition-transform transform hover:scale-105">
+                        Report Now
+                    </button>
+                </div>
+
+                <!-- Community Resources Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800">Community Resources</h2>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="block p-3 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors duration-300">
+                                📚 Water Safety Guidelines
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="block p-3 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors duration-300">
+                                🗣️ Community Meeting Agenda
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="block p-3 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors duration-300">
+                                📞 Emergency Contacts
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-8 rounded-t-xl mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Hydra Health. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // JavaScript for login/profile dropdown and state management
+        const profileIcon = document.getElementById('profile-icon');
+        const authDropdown = document.getElementById('auth-dropdown');
+        const loggedInMenu = document.getElementById('logged-in-menu');
+        const loggedOutMenu = document.getElementById('logged-out-menu');
+        const profileImage = document.getElementById('profile-image');
+        const defaultIcon = document.getElementById('default-icon');
+        const userInfoName = document.getElementById('user-info-name');
+        const userInfoEmail = document.getElementById('user-info-email');
+        const logoutButton = document.getElementById('logout-button');
+
+        // Function to toggle the dropdown visibility
+        profileIcon.addEventListener('click', (event) => {
+            event.stopPropagation();
+            authDropdown.classList.toggle('hidden');
+        });
+
+        // Function to check login state and update UI
+        const checkLoginState = () => {
+            const user = JSON.parse(localStorage.getItem('hydraHealthUser'));
+            if (user) {
+                // User is logged in
+                loggedInMenu.classList.remove('hidden');
+                loggedOutMenu.classList.add('hidden');
+                defaultIcon.classList.add('hidden');
+                profileImage.classList.remove('hidden');
+
+                // Simulate a profile image
+                profileImage.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=3b82f6&color=fff&size=128`;
+                userInfoName.textContent = user.name;
+                userInfoEmail.textContent = user.email;
+
+            } else {
+                // User is logged out
+                loggedInMenu.classList.add('hidden');
+                loggedOutMenu.classList.remove('hidden');
+                defaultIcon.classList.remove('hidden');
+                profileImage.classList.add('hidden');
+            }
+        };
+
+        // Handle logout
+        logoutButton.addEventListener('click', () => {
+            localStorage.removeItem('hydraHealthUser');
+            checkLoginState(); // Update the UI
+            authDropdown.classList.add('hidden'); // Hide the dropdown
+            window.location.href = 'login.html'; // Redirect to login page
+        });
+
+        // Close the dropdown if the user clicks outside of it
+        window.addEventListener('click', (event) => {
+            if (!authDropdown.contains(event.target) && !profileIcon.contains(event.target)) {
+                authDropdown.classList.add('hidden');
+            }
+        });
+
+        // Check login state on page load
+        document.addEventListener('DOMContentLoaded', checkLoginState);
+    </script>
+</body>
+</html>
